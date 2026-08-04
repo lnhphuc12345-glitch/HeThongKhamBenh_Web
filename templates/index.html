@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hệ thống điều phối khám - chữa bệnh tự động</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero card">
+      <div class="hero-main">
+        <div class="logo">🏥</div>
+        <div>
+          <h1>Hệ thống điều phối khám - chữa bệnh tự động</h1>
+          <p>Mô phỏng điều phối bệnh nhân và cấp phát tài nguyên</p>
+        </div>
+      </div>
+      <div class="badges" id="badges"></div>
+    </header>
+
+    <section class="top-grid">
+      <div>
+        <section class="card panel">
+          <div class="panel-head"><h2>Tiếp nhận bệnh nhân</h2><span>Hàng đợi ưu tiên</span></div>
+          <form id="patient-form" class="form-grid">
+            <label>Họ và tên bệnh nhân
+              <input id="ho-ten" name="ho_ten" autocomplete="off" placeholder="Nhập họ và tên">
+            </label>
+            <fieldset>
+              <legend>Mức độ ưu tiên</legend>
+              <label class="radio"><input type="radio" name="muc_do" value="Khẩn cấp"> Khẩn cấp</label>
+              <label class="radio"><input type="radio" name="muc_do" value="Bình thường" checked> Bình thường</label>
+            </fieldset>
+            <div class="actions">
+              <button class="btn success" type="submit">Tiếp nhận</button>
+              <button class="btn secondary" type="button" id="random-btn">Ngẫu nhiên</button>
+            </div>
+          </form>
+          <div id="notice" class="notice" hidden></div>
+        </section>
+
+        <section class="card panel room-panel">
+          <div class="panel-head"><h2>Trạng thái các phòng khám</h2><span id="room-free"></span></div>
+          <div id="rooms" class="room-grid"></div>
+        </section>
+      </div>
+
+      <section class="card panel monitor">
+        <div class="panel-head">
+          <h2>Giám sát tài nguyên hệ thống</h2>
+          <div>
+            <button class="btn secondary small" id="history-btn">Dữ liệu</button>
+            <button class="btn danger small" id="reset-btn">Đặt lại</button>
+          </div>
+        </div>
+        <div id="resources" class="resource-grid"></div>
+        <div id="queue-count" class="queue-count"></div>
+        <article class="algorithm-card"><h3>1. Lập lịch ưu tiên</h3><p>Ca khẩn cấp đứng trước ca bình thường; cùng mức độ thì người đến trước được xét trước.</p></article>
+        <article class="algorithm-card"><h3>2. Semaphore và Banker</h3><p>Chỉ cấp phát khi còn phòng, đủ máy và y tá, đồng thời trạng thái cấp phát an toàn.</p></article>
+      </section>
+    </section>
+
+    <section class="table-grid">
+      <section class="card panel"><div class="panel-head"><h2>Hàng đợi tiến trình</h2></div><div class="table-wrap"><table><thead><tr><th>Mã BN</th><th>Họ và tên</th><th>Mức độ</th><th>Tài nguyên yêu cầu</th></tr></thead><tbody id="queue-body"></tbody></table></div></section>
+      <section class="card panel"><div class="panel-head"><h2>Tiến trình đang xử lý</h2></div><div class="table-wrap"><table><thead><tr><th>Mã BN</th><th>Họ và tên</th><th>Mức độ</th><th>Phòng và tài nguyên</th></tr></thead><tbody id="active-body"></tbody></table></div></section>
+    </section>
+
+    <section class="card panel log-panel">
+      <div class="panel-head"><h2>Nhật ký cấp phát hệ điều hành</h2><span id="clock">--:--:--</span></div>
+      <div id="log" class="log"></div>
+    </section>
+  </main>
+
+  <dialog id="history-dialog">
+    <div class="dialog-head"><h2>Lịch sử bệnh nhân</h2><button class="btn secondary small" id="close-history">Đóng</button></div>
+    <div class="table-wrap"><table><thead><tr><th>Mã BN</th><th>Họ tên</th><th>Mức độ</th><th>Trạng thái</th><th>Phòng</th><th>Tiếp nhận</th><th>Bắt đầu</th><th>Hoàn thành</th></tr></thead><tbody id="history-body"></tbody></table></div>
+  </dialog>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
